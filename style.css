@@ -236,6 +236,41 @@ body.custom-cursor-active * {
 	flex-shrink: 0;
 }
 
+.lang-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 0;
+	margin-left: 2px;
+	background: none;
+	border: none;
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	color: var(--meta);
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.lang-toggle [data-lang].is-active {
+	color: var(--fg);
+	font-weight: 500;
+	text-decoration: underline;
+}
+
+.lang-toggle .lang-sep {
+	opacity: 0.4;
+}
+
+.project-topbar .lang-toggle {
+	color: rgba(255, 255, 255, 0.45);
+	font-size: 12px;
+}
+
+.project-topbar .lang-toggle [data-lang].is-active {
+	color: #fff;
+}
+
 .theme-icon {
 	position: absolute;
 	inset: 0;
@@ -983,6 +1018,7 @@ body.project-page {
 }
 
 .project-quote {
+	grid-column: 1 / -1;
 	background-color: #2a2a28;
 	color: rgba(255, 255, 255, 0.9);
 	display: flex;
@@ -994,10 +1030,6 @@ body.project-page {
 	font-style: italic;
 	font-size: clamp(16px, 1.6vw, 20px);
 	min-height: 260px;
-}
-
-.project-quote:nth-child(odd):last-child {
-	grid-column: 1 / -1;
 }
 
 .project-footer {
