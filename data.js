@@ -14,15 +14,6 @@ const PROJECTS = [
 			"Le travail couvre l'ensemble du processus : benchmark concurrentiel, ideation, prototypage Figma, jusqu'à la modélisation 3D des packagings et leur intégration dans l'interface e-commerce.",
 		],
 		quote: "Une stratégie de design pensée du research au pixel.",
-		en: {
-			subtitle: "Design system & UX/UI strategy",
-			role: "UI/UX Design & Design Strategy",
-			description: [
-				"Dealer2CBD is a hybrid B2B/B2C platform redesigned from the ground up: user research, personas, information architecture, wireframes, full design system, and front-end integration.",
-				"The scope covers the entire workflow: competitive benchmarking, ideation, Figma prototyping, 3D packaging modeling, and seamless integration into the e-commerce interface.",
-			],
-			quote: "A design strategy crafted from research to pixel.",
-		},
 		cover: { src: "assets/projects/dealer2cbd/00-cover.jpg", imgWidth: 2048, imgHeight: 2048 },
 		images: [
 			{ src: "assets/projects/dealer2cbd/01-hero.jpg", imgWidth: 2668, imgHeight: 1500 },
@@ -49,15 +40,6 @@ const PROJECTS = [
 			"Le projet couvre l'ensemble de la chaîne : stratégie UX/UI, création du design system (programmes Sculpt/Burn/Flow/Mat, rituels Recovery, cartes cadeaux, parcours de réservation en ligne) et développement front-end sur-mesure.",
 		],
 		quote: "Le Pilates qui transforme. Vraiment.",
-		en: {
-			subtitle: "Web design, UI/UX & front-end development",
-			role: "Web Design, UI/UX Design & Front-end Development",
-			description: [
-				"Sora (sora-pilates.fr) is a Parisian Reformer Pilates and lymphatic drainage studio conceived as a holistic body transformation experience. The site architecture revolves around two pillars (Move and Recover) carried by an editorial burgundy, taupe, and cream art direction.",
-				"The project spans the full pipeline: UX/UI strategy, design system creation (Sculpt/Burn/Flow/Mat programs, Recovery rituals, gift cards, online booking flow), and bespoke front-end development.",
-			],
-			quote: "Pilates that transforms. For real.",
-		},
 		cover: { src: "assets/projects/sora/00-cover.jpg", imgWidth: 1792, imgHeight: 2400 },
 		images: [
 			{ src: "assets/projects/sora/01-hero.jpg", imgWidth: 2668, imgHeight: 1500 },
@@ -81,15 +63,6 @@ const PROJECTS = [
 			"Le projet s'articule autour de deux gammes distinctes : une collection d'Eaux de Parfum aux lignes architecturales épurées, et une série pop de Sprays d'Ambiance aux flacons sculptés mis en scène dans des décors 3D texturés.",
 		],
 		quote: "L'élégance du parfum, traduite en volume et en lumière.",
-		en: {
-			subtitle: "Brand identity, packaging & 3D modeling",
-			role: "Art Direction, Packaging & 3D Modeling",
-			description: [
-				"Papillon Fragrance is a perfume house for which I designed the complete brand universe: butterfly monogram, arch die-cut label system, and photorealistic 3D modeling of the entire bottle lineup.",
-				"The project spans two distinct lines: an Eau de Parfum collection with clean architectural forms, and a pop Home Spray series featuring sculpted bottles staged in textured 3D environments.",
-			],
-			quote: "The elegance of fragrance, translated into form and light.",
-		},
 		cover: { src: "assets/projects/papillon/00-cover.jpg", imgWidth: 1031, imgHeight: 1289 },
 		images: [
 			{ src: "assets/projects/papillon/01-identity.jpg", imgWidth: 2668, imgHeight: 1500 },
@@ -114,15 +87,6 @@ const PROJECTS = [
 			"Le système visuel s'appuie sur une goutte stylisée et une palette kaki-doré, déclinée du packaging vaporisateur aux supports de communication.",
 		],
 		quote: "La nature, sans compromis.",
-		en: {
-			subtitle: "Brand identity",
-			role: "Art Direction",
-			description: [
-				"Anzar is a brand identity crafted for a premium organic argan oil, balancing natural authenticity and sophistication.",
-				"The visual system is built around a stylized drop and a khaki-gold palette, rolled out from spray packaging to communication assets.",
-			],
-			quote: "Nature, without compromise.",
-		},
 		images: [
 			{ src: "assets/projects/anzar/01.jpg", imgWidth: 1800, imgHeight: 1123, overlay: true },
 			{ src: "assets/projects/anzar/02.jpg", imgWidth: 1800, imgHeight: 1123 },
@@ -148,19 +112,6 @@ const PROJECTS = [
 			"La forêt devient alors le théâtre d'un voyage intérieur. Le personnage explore les méandres de son inconscient. Peut-être cherche-t-il à se retrouver, ou simplement à s'échapper d'une réalité qui lui semble de plus en plus étrangère.",
 		],
 		quote: "Les Backstages.",
-		en: {
-			subtitle: "Digital art · The Dream",
-			focus: "Digital Art · 3D",
-			client: "Personal project",
-			collaborators: "Under the direction of Prof. Chafik Aaziz (multidisciplinary artist, designer & researcher)",
-			role: "Art Direction & 3D",
-			theme: "The Dream",
-			description: [
-				"A figure dressed in red wanders through a misty forest. Faceless masks seem to float weightlessly, suspended between sky and earth. These masks represent the most secret recesses of the mind — each one a doorway to a dream, a memory, or a buried emotion.",
-				"The forest becomes the stage of an inner journey. The figure explores the depths of their unconscious, perhaps searching for themselves, or simply escaping a reality that feels increasingly foreign.",
-			],
-			quote: "Les Backstages.",
-		},
 		images: [
 			{ src: "assets/projects/backstages/01.jpg", imgWidth: 904, imgHeight: 905 },
 			{ src: "assets/projects/backstages/05.jpg", imgWidth: 798, imgHeight: 999 },
@@ -185,15 +136,6 @@ const PROJECTS = [
 			"Le logo combine typographie affirmée et icône de véhicule stylisée, pour une signature reconnaissable sur la route comme sur le digital.",
 		],
 		quote: "En mouvement, toujours.",
-		en: {
-			subtitle: "Brand identity",
-			role: "Art Direction",
-			description: [
-				"Kiran is a brand identity created for a Moroccan intercity and tourist transport company.",
-				"The logo pairs bold typography with a stylized vehicle icon for a signature recognizable both on the road and across digital channels.",
-			],
-			quote: "Always in motion.",
-		},
 		images: [
 			{ src: "assets/projects/kiran/01.jpg", imgWidth: 1800, imgHeight: 1123, overlay: true },
 			{ src: "assets/projects/kiran/02.jpg", imgWidth: 1800, imgHeight: 1122 },
@@ -216,15 +158,6 @@ const PROJECTS = [
 			"Le design system s'appuie sur une identité verte franche et des parcours simplifiés : authentification, découverte des véhicules, gestion du compte.",
 		],
 		quote: "Louer l'excellence, en toute simplicité.",
-		en: {
-			subtitle: "Mobile rental application",
-			role: "Product Design",
-			description: [
-				"Rouelibre is a luxury vehicle rental mobile app designed for a seamless experience from sign-in to booking.",
-				"The design system relies on a bold green identity and streamlined user flows: authentication, vehicle discovery, and account management.",
-			],
-			quote: "Renting excellence, effortlessly.",
-		},
 		images: [
 			{ src: "assets/projects/rouelibre/02.jpg", imgWidth: 1800, imgHeight: 1123, overlay: true },
 			{ src: "assets/projects/rouelibre/01.jpg", imgWidth: 1800, imgHeight: 1124 },
@@ -247,15 +180,6 @@ const PROJECTS = [
 			"Le système graphique joue sur un duo rose-sarcelle, une typographie ronde et enjouée et un motif de cercles, décliné du logo jusqu'à l'affichage grand format.",
 		],
 		quote: "La beauté à haute voix.",
-		en: {
-			subtitle: "Brand identity",
-			role: "Art Direction",
-			description: [
-				"AllCosmeto is a brand identity designed for a cosmetics and beauty care retailer, built to feel vibrant and instantly recognizable.",
-				"The graphic system plays with a pink-teal duo, rounded playful typography, and a circle motif applied from the logo to large-format billboards.",
-			],
-			quote: "Beauty out loud.",
-		},
 		images: [
 			{ src: "assets/projects/allcosmeto/01.jpg", imgWidth: 1800, imgHeight: 1124, overlay: true },
 			{ src: "assets/projects/allcosmeto/02.jpg", imgWidth: 1800, imgHeight: 1123 },
@@ -280,16 +204,6 @@ const PROJECTS = [
 			"La direction artistique couvre l'affichage urbain, les campagnes éditoriales (Ramadan Kareem), les supports imprimés premium et les visuels de collage conceptuel diffusés sur les réseaux sociaux.",
 		],
 		quote: "Where digital, art and creativity intersect.",
-		en: {
-			subtitle: "Communication agency & art direction",
-			focus: "Brand · Art Direction",
-			role: "Art Direction",
-			description: [
-				"Cosmos Agency is a digital communication agency whose visual identity plays on the contrast between deep black and holographic gradients, balancing typographic rigor with immersive posters.",
-				"The art direction spans urban billboards, editorial campaigns (Ramadan Kareem), premium print collateral, and conceptual collage visuals for social media.",
-			],
-			quote: "Where digital, art and creativity intersect.",
-		},
 		cover: { src: "assets/projects/cosmos/00-cover.jpg", imgWidth: 843, imgHeight: 963 },
 		images: [
 			{ src: "assets/projects/cosmos/01-billboard.jpg", imgWidth: 1080, imgHeight: 1080 },

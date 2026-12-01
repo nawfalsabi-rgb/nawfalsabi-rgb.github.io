@@ -37,72 +37,36 @@ if (closeLink) closeLink.href = homeHref;
 document.getElementById("project-prev").href = getProjectHref(prevProject.slug);
 document.getElementById("project-next").href = getProjectHref(nextProject.slug);
 
-const metaEl = document.getElementById("project-meta");
+document.getElementById("project-title").textContent = project.title;
+document.getElementById("project-subtitle").textContent = project.subtitle;
+
 const descriptionEl = document.getElementById("project-description");
-const titleEl = document.getElementById("project-title");
-const subtitleEl = document.getElementById("project-subtitle");
-
-let quoteBox = null;
-
-function renderProjectCopy(lang) {
-	const isEn = lang === "en";
-	const t = isEn && project.en ? project.en : project;
-	localStorage.setItem("lang", isEn ? "en" : "fr");
-	document.documentElement.lang = isEn ? "en" : "fr";
-
-	document.title = `${project.title} · Nawfal Sabi`;
-	titleEl.textContent = project.title;
-	subtitleEl.textContent = t.subtitle || project.subtitle;
-
-	descriptionEl.innerHTML = "";
-	(t.description || project.description).forEach((paragraph) => {
-		const p = document.createElement("p");
-		p.textContent = paragraph;
-		descriptionEl.appendChild(p);
-	});
-
-	const labels = isEn
-		? { client: "Client", collaborators: "Collaborators", role: "Role", theme: "Theme", year: "Year", live: "Live site" }
-		: { client: "Client", collaborators: "Collaborateurs", role: "Rôle", theme: "Thème", year: "Année", live: "Site live" };
-
-	metaEl.innerHTML = "";
-	const metaRows = [
-		[labels.client, t.client || project.client],
-		[labels.collaborators, t.collaborators || project.collaborators],
-		[labels.role, t.role || project.role],
-		[labels.theme, t.theme || project.theme],
-		[labels.year, project.year],
-	].filter(([, value]) => value && value !== "—");
-	metaRows.forEach(([label, value]) => {
-		const p = document.createElement("p");
-		p.innerHTML = `${label} : <span>${value}</span>`;
-		metaEl.appendChild(p);
-	});
-
-	if (project.liveUrl) {
-		const p = document.createElement("p");
-		const label = project.liveLabel || project.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") + " ↗";
-		p.innerHTML = `${labels.live} : <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-		metaEl.appendChild(p);
-	}
-
-	if (quoteBox) {
-		quoteBox.textContent = t.quote || project.quote;
-	}
-
-	document.querySelectorAll(".lang-toggle [data-lang]").forEach((el) => {
-		el.classList.toggle("is-active", el.dataset.lang === (isEn ? "en" : "fr"));
-	});
-}
-
-renderProjectCopy(localStorage.getItem("lang") || "fr");
-
-document.querySelectorAll(".lang-toggle").forEach((btn) => {
-	btn.addEventListener("click", () => {
-		const nextLang = localStorage.getItem("lang") === "en" ? "fr" : "en";
-		renderProjectCopy(nextLang);
-	});
+project.description.forEach((paragraph) => {
+	const p = document.createElement("p");
+	p.textContent = paragraph;
+	descriptionEl.appendChild(p);
 });
+
+const metaEl = document.getElementById("project-meta");
+const metaRows = [
+	["Client", project.client],
+	["Collaborateurs", project.collaborators],
+	["Rôle", project.role],
+	["Thème", project.theme],
+	["Année", project.year],
+].filter(([, value]) => value && value !== "—");
+metaRows.forEach(([label, value]) => {
+	const p = document.createElement("p");
+	p.innerHTML = `${label} : <span>${value}</span>`;
+	metaEl.appendChild(p);
+});
+
+if (project.liveUrl) {
+	const p = document.createElement("p");
+	const label = project.liveLabel || project.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") + " ↗";
+	p.innerHTML = `Site live : <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+	metaEl.appendChild(p);
+}
 
 const mediaGrid = document.getElementById("project-media-grid");
 let lightboxOverlay = null;
@@ -179,10 +143,9 @@ project.images.forEach((image, index) => {
 	mediaGrid.appendChild(figure);
 });
 
-quoteBox = document.createElement("div");
+const quoteBox = document.createElement("div");
 quoteBox.className = "project-quote";
-const activeLang = localStorage.getItem("lang") || "fr";
-quoteBox.textContent = (activeLang === "en" && project.en?.quote) ? project.en.quote : project.quote;
+quoteBox.textContent = project.quote;
 mediaGrid.appendChild(quoteBox);
 
 // ───────────────── Navigation clavier ─────────────────
