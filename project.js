@@ -69,23 +69,39 @@ if (project.liveUrl) {
 }
 
 const mediaGrid = document.getElementById("project-media-grid");
-let lightboxOverlay = null;
-let lightboxImg = null;
+const lightboxImages = project.images.filter((img) => img.type !== "video");
+let currentLightboxIndex = -1;
 
-if (project.lightbox) {
-	lightboxOverlay = document.createElement("div");
-	lightboxOverlay.className = "lightbox-overlay";
-	lightboxOverlay.innerHTML = `<button type="button" class="lightbox-close">Close [Esc]</button><img class="lightbox-img" alt="" />`;
-	document.body.appendChild(lightboxOverlay);
-	lightboxImg = lightboxOverlay.querySelector(".lightbox-img");
+const lightboxOverlay = document.createElement("div");
+lightboxOverlay.className = "lightbox-overlay";
+lightboxOverlay.innerHTML = `<button type="button" class="lightbox-close">Close [Esc]</button><img class="lightbox-img" alt="" />`;
+document.body.appendChild(lightboxOverlay);
+const lightboxImg = lightboxOverlay.querySelector(".lightbox-img");
 
-	const closeLightbox = () => lightboxOverlay.classList.remove("is-open");
-	lightboxOverlay.addEventListener("click", (e) => {
-		if (e.target === lightboxOverlay || e.target.closest(".lightbox-close")) {
-			closeLightbox();
-		}
-	});
+function openLightbox(src, alt) {
+	currentLightboxIndex = lightboxImages.findIndex((item) => item.src === src);
+	lightboxImg.src = src;
+	lightboxImg.alt = alt;
+	lightboxOverlay.classList.add("is-open");
+	document.body.style.overflow = "hidden";
 }
+
+function closeLightbox() {
+	lightboxOverlay.classList.remove("is-open");
+	document.body.style.overflow = "";
+}
+
+function stepLightbox(delta) {
+	if (lightboxImages.length <= 1) return;
+	currentLightboxIndex = (currentLightboxIndex + delta + lightboxImages.length) % lightboxImages.length;
+	const item = lightboxImages[currentLightboxIndex];
+	lightboxImg.src = item.src;
+	lightboxImg.alt = project.title;
+}
+
+lightboxOverlay.addEventListener("click", () => {
+	closeLightbox();
+});
 
 project.images.forEach((image, index) => {
 	const figure = document.createElement("div");
@@ -115,14 +131,10 @@ project.images.forEach((image, index) => {
 		media.decoding = "async";
 		if (index === 0) media.fetchPriority = "high";
 
-		if (project.lightbox) {
-			figure.classList.add("project-media-zoomable");
-			figure.addEventListener("click", () => {
-				lightboxImg.src = image.src;
-				lightboxImg.alt = project.title;
-				lightboxOverlay.classList.add("is-open");
-			});
-		}
+		figure.classList.add("project-media-zoomable");
+		figure.addEventListener("click", () => {
+			openLightbox(image.src, project.title);
+		});
 	}
 	media.width = image.imgWidth;
 	media.height = image.imgHeight;
@@ -150,17 +162,24 @@ mediaGrid.appendChild(quoteBox);
 
 // ───────────────── Navigation clavier ─────────────────
 document.addEventListener("keydown", (event) => {
+	const isLightboxOpen = lightboxOverlay.classList.contains("is-open");
 	if (event.key === "Escape") {
-		if (lightboxOverlay && lightboxOverlay.classList.contains("is-open")) {
-			lightboxOverlay.classList.remove("is-open");
+		if (isLightboxOpen) {
+			closeLightbox();
 			return;
 		}
 		window.location.href = homeHref;
 	} else if (event.key === "ArrowLeft") {
-		if (lightboxOverlay && lightboxOverlay.classList.contains("is-open")) return;
+		if (isLightboxOpen) {
+			stepLightbox(-1);
+			return;
+		}
 		window.location.href = getProjectHref(prevProject.slug);
 	} else if (event.key === "ArrowRight") {
-		if (lightboxOverlay && lightboxOverlay.classList.contains("is-open")) return;
+		if (isLightboxOpen) {
+			stepLightbox(1);
+			return;
+		}
 		window.location.href = getProjectHref(nextProject.slug);
 	}
 });

@@ -916,7 +916,7 @@ body.project-page {
 	display: block;
 }
 
-/* ───────────────── Lightbox plein écran (exception projet) ───────────────── */
+/* ───────────────── Lightbox plein écran ───────────────── */
 .lightbox-overlay {
 	position: fixed;
 	inset: 0;
@@ -929,6 +929,7 @@ body.project-page {
 	padding: 32px;
 	opacity: 0;
 	pointer-events: none;
+	cursor: zoom-out;
 	transition: opacity 0.25s ease;
 }
 
