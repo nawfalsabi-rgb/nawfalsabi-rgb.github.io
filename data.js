@@ -47,6 +47,7 @@ const PROJECTS = [
 			{ src: "assets/projects/sora/03-pricing.jpg", imgWidth: 2668, imgHeight: 1500 },
 			{ src: "assets/projects/sora/04-faq.jpg", imgWidth: 2668, imgHeight: 1500 },
 			{ src: "assets/projects/sora/05-contact.jpg", imgWidth: 2668, imgHeight: 1500 },
+			{ src: "assets/projects/sora/06-feed.jpg", imgWidth: 2668, imgHeight: 1500 },
 		],
 	},
 	{
