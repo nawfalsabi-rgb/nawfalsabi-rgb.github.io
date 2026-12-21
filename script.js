@@ -6,6 +6,43 @@ if (!isLocalFile && (window.location.pathname.endsWith("/index.html") || window.
 
 // ───────────────── Selected Work — grille masonry ─────────────────
 const ROW_GAP = 14;
+const cardSpanMeta = new WeakMap();
+const pendingCards = new Set();
+let spanRaf = null;
+
+function flushCardSpans() {
+	spanRaf = null;
+	const updates = [];
+
+	// Phase de lecture
+	pendingCards.forEach((card) => {
+		const meta = cardSpanMeta.get(card);
+		if (!meta) return;
+		const h = meta.media.offsetHeight + meta.caption.offsetHeight;
+		const span = Math.ceil(h) + ROW_GAP;
+		if (h > 0 && span !== meta.lastSpan) {
+			updates.push({ card, meta, span });
+		}
+	});
+	pendingCards.clear();
+
+	// Phase d'écriture
+	updates.forEach(({ card, meta, span }) => {
+		meta.lastSpan = span;
+		card.style.gridRowEnd = `span ${span}`;
+	});
+}
+
+function scheduleCardSpan(card) {
+	pendingCards.add(card);
+	if (spanRaf === null) {
+		spanRaf = requestAnimationFrame(flushCardSpans);
+	}
+}
+
+const cardResizeObserver = new ResizeObserver((entries) => {
+	entries.forEach((entry) => scheduleCardSpan(entry.target));
+});
 
 function populateGrid(gridEl, isClone = false) {
 	PROJECTS.forEach((project, idx) => {
@@ -41,17 +78,10 @@ function populateGrid(gridEl, isClone = false) {
 		link.appendChild(caption);
 		gridEl.appendChild(link);
 
-		let lastSpan = 0;
-		const updateSpan = () => {
-			const height = link.getBoundingClientRect().height;
-			const span = Math.ceil(height) + ROW_GAP;
-			if (span === lastSpan) return;
-			lastSpan = span;
-			link.style.gridRowEnd = `span ${span}`;
-		};
-
-		img.addEventListener("load", updateSpan);
-		new ResizeObserver(updateSpan).observe(link);
+		cardSpanMeta.set(link, { media, caption, lastSpan: 0 });
+		img.addEventListener("load", () => scheduleCardSpan(link));
+		cardResizeObserver.observe(link);
+		scheduleCardSpan(link);
 	});
 }
 
@@ -110,7 +140,7 @@ document.querySelectorAll(".availability-btn").forEach((btn) => {
 	});
 
 	btn.addEventListener("click", () => {
-		navigator.clipboard?.writeText("contact@nawfalsabi.me");
+		navigator.clipboard?.writeText("contact@nawfalsabi.me")?.catch(() => {});
 		btn.classList.add("copied");
 		if (tooltip) tooltip.textContent = "Email copied!";
 
@@ -158,7 +188,16 @@ function updateCycleHeight() {
 	cycleHeight = primaryCycle.offsetHeight;
 }
 
-new ResizeObserver(updateCycleHeight).observe(primaryCycle);
+let cycleHeightRaf = null;
+function scheduleCycleHeightUpdate() {
+	if (cycleHeightRaf !== null) return;
+	cycleHeightRaf = requestAnimationFrame(() => {
+		cycleHeightRaf = null;
+		updateCycleHeight();
+	});
+}
+
+new ResizeObserver(scheduleCycleHeightUpdate).observe(primaryCycle);
 window.addEventListener("load", updateCycleHeight);
 
 function wrapScrollValues() {
@@ -224,17 +263,22 @@ window.addEventListener(
 );
 
 // Support tactile (mobile / tablette) avec inertie et boucle vers le haut
+let touchStartY = 0;
 let touchLastY = 0;
 let touchVelocity = 0;
 let touchLastTime = 0;
+let touchDragging = false;
+const TOUCH_TAP_DEADZONE = 6;
 
 window.addEventListener(
 	"touchstart",
 	(event) => {
 		if (event.touches.length !== 1) return;
-		touchLastY = event.touches[0].clientY;
+		touchStartY = event.touches[0].clientY;
+		touchLastY = touchStartY;
 		touchVelocity = 0;
 		touchLastTime = performance.now();
+		touchDragging = false;
 	},
 	{ passive: true }
 );
@@ -243,9 +287,17 @@ window.addEventListener(
 	"touchmove",
 	(event) => {
 		if (event.touches.length !== 1) return;
-		event.preventDefault();
 		const now = performance.now();
 		const currentY = event.touches[0].clientY;
+
+		if (!touchDragging) {
+			if (Math.abs(currentY - touchStartY) <= TOUCH_TAP_DEADZONE) return;
+			touchDragging = true;
+			touchLastY = currentY;
+			touchLastTime = now;
+		}
+
+		event.preventDefault();
 		const deltaY = touchLastY - currentY;
 		const dt = Math.max(1, now - touchLastTime);
 
@@ -261,9 +313,10 @@ window.addEventListener(
 window.addEventListener(
 	"touchend",
 	() => {
-		if (Math.abs(touchVelocity) > 1.5) {
+		if (touchDragging && Math.abs(touchVelocity) > 1.5) {
 			addScrollDelta(touchVelocity * 10);
 		}
+		touchDragging = false;
 	},
 	{ passive: true }
 );
