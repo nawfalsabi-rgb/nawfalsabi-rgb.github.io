@@ -37,35 +37,91 @@ if (closeLink) closeLink.href = homeHref;
 document.getElementById("project-prev").href = getProjectHref(prevProject.slug);
 document.getElementById("project-next").href = getProjectHref(nextProject.slug);
 
-document.getElementById("project-title").textContent = project.title;
-document.getElementById("project-subtitle").textContent = project.subtitle;
-
+const titleEl = document.getElementById("project-title");
+const subtitleEl = document.getElementById("project-subtitle");
 const descriptionEl = document.getElementById("project-description");
-project.description.forEach((paragraph) => {
-	const p = document.createElement("p");
-	p.textContent = paragraph;
-	descriptionEl.appendChild(p);
-});
-
 const metaEl = document.getElementById("project-meta");
-const metaRows = [
-	["Client", project.client],
-	["Collaborateurs", project.collaborators],
-	["Rôle", project.role],
-	["Thème", project.theme],
-	["Année", project.year],
-].filter(([, value]) => value && value !== "—");
-metaRows.forEach(([label, value]) => {
-	const p = document.createElement("p");
-	p.innerHTML = `${label} : <span>${value}</span>`;
-	metaEl.appendChild(p);
-});
+const footerPromptEl = document.querySelector(".project-footer p");
+const overlayFocusEls = [];
+let quoteBox = null;
 
-if (project.liveUrl) {
-	const p = document.createElement("p");
-	const label = project.liveLabel || project.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") + " ↗";
-	p.innerHTML = `Site live : <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-	metaEl.appendChild(p);
+function getSavedLang() {
+	try {
+		return localStorage.getItem("lang") === "en" ? "en" : "fr";
+	} catch {
+		return "fr";
+	}
+}
+
+function setSavedLang(lang) {
+	try {
+		localStorage.setItem("lang", lang);
+	} catch {
+		// localStorage indisponible
+	}
+}
+
+function renderProjectCopy(lang) {
+	const activeLang = lang === "en" ? "en" : "fr";
+	const isEn = activeLang === "en";
+	const t = isEn && project.en ? project.en : project;
+	setSavedLang(activeLang);
+	document.documentElement.lang = activeLang;
+
+	document.title = `${project.title} · Nawfal Sabi`;
+	titleEl.textContent = project.title;
+	subtitleEl.textContent = t.subtitle || project.subtitle;
+
+	descriptionEl.innerHTML = "";
+	(t.description || project.description).forEach((paragraph) => {
+		const p = document.createElement("p");
+		p.textContent = paragraph;
+		descriptionEl.appendChild(p);
+	});
+
+	const labels = isEn
+		? { client: "Client", collaborators: "Collaborators", role: "Role", theme: "Theme", year: "Year", live: "Live site" }
+		: { client: "Client", collaborators: "Collaborateurs", role: "Rôle", theme: "Thème", year: "Année", live: "Site live" };
+
+	metaEl.innerHTML = "";
+	const metaRows = [
+		[labels.client, t.client || project.client],
+		[labels.collaborators, t.collaborators || project.collaborators],
+		[labels.role, t.role || project.role],
+		[labels.theme, t.theme || project.theme],
+		[labels.year, project.year],
+	].filter(([, value]) => value && value !== "—");
+	metaRows.forEach(([label, value]) => {
+		const p = document.createElement("p");
+		p.innerHTML = `${label} : <span>${value}</span>`;
+		metaEl.appendChild(p);
+	});
+
+	if (project.liveUrl) {
+		const p = document.createElement("p");
+		const label = project.liveLabel || project.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") + " ↗";
+		p.innerHTML = `${labels.live} : <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+		metaEl.appendChild(p);
+	}
+
+	const focusText = (t.focus || project.focus).toLowerCase();
+	overlayFocusEls.forEach((span) => {
+		span.textContent = focusText;
+	});
+
+	if (quoteBox) {
+		quoteBox.textContent = t.quote || project.quote;
+	}
+
+	if (footerPromptEl) {
+		footerPromptEl.textContent = isEn
+			? "Have an idea in mind? Drop me a line!"
+			: "Une idée en tête ? Écrivez-moi !";
+	}
+
+	document.querySelectorAll(".lang-toggle [data-lang]").forEach((el) => {
+		el.classList.toggle("is-active", el.dataset.lang === activeLang);
+	});
 }
 
 const mediaGrid = document.getElementById("project-media-grid");
@@ -144,21 +200,34 @@ project.images.forEach((image, index) => {
 	if (image.overlay) {
 		const overlay = document.createElement("div");
 		overlay.className = "project-media-overlay";
-		[project.title.toLowerCase(), project.focus.toLowerCase(), project.year].forEach((t) => {
-			const span = document.createElement("span");
-			span.textContent = t;
-			overlay.appendChild(span);
-		});
+		const titleSpan = document.createElement("span");
+		titleSpan.textContent = project.title.toLowerCase();
+		const focusSpan = document.createElement("span");
+		focusSpan.textContent = project.focus.toLowerCase();
+		overlayFocusEls.push(focusSpan);
+		const yearSpan = document.createElement("span");
+		yearSpan.textContent = project.year;
+		overlay.appendChild(titleSpan);
+		overlay.appendChild(focusSpan);
+		overlay.appendChild(yearSpan);
 		figure.appendChild(overlay);
 	}
 
 	mediaGrid.appendChild(figure);
 });
 
-const quoteBox = document.createElement("div");
+quoteBox = document.createElement("div");
 quoteBox.className = "project-quote";
-quoteBox.textContent = project.quote;
 mediaGrid.appendChild(quoteBox);
+
+renderProjectCopy(getSavedLang());
+
+document.querySelectorAll(".lang-toggle").forEach((btn) => {
+	btn.addEventListener("click", () => {
+		const nextLang = getSavedLang() === "en" ? "fr" : "en";
+		renderProjectCopy(nextLang);
+	});
+});
 
 // ───────────────── Navigation clavier ─────────────────
 document.addEventListener("keydown", (event) => {

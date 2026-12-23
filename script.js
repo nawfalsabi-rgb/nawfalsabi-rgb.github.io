@@ -200,6 +200,82 @@ function scheduleCycleHeightUpdate() {
 new ResizeObserver(scheduleCycleHeightUpdate).observe(primaryCycle);
 window.addEventListener("load", updateCycleHeight);
 
+// ───────────────── Langue FR / EN (synchronisé sur l'original + le clone) ─────────────────
+const BIO_COPY = {
+	fr: [
+		"Directeur artistique et designer multidisciplinaire, j'accompagne les marques ambitieuses de la première intention créative jusqu'au produit digital final.",
+		"À la croisée du branding, de l'expérience utilisateur (UI/UX), de la 3D et du développement web sur-mesure, je conçois des univers visuels forts et des plateformes pensées pour convertir, sans aucune perte entre la vision artistique et l'exécution technique.",
+		"Une approche globale, guidée par la justesse stratégique et l'exigence du détail.",
+	],
+	en: [
+		"Art director and multidisciplinary designer, I partner with ambitious brands from the first creative spark to the final digital product.",
+		"At the intersection of branding, user experience (UI/UX), 3D, and custom web development, I craft strong visual worlds and high-converting platforms, with zero loss between artistic vision and technical execution.",
+		"A holistic approach, guided by strategic precision and an obsession for detail.",
+	],
+};
+
+function getSavedLang() {
+	try {
+		return localStorage.getItem("lang") === "en" ? "en" : "fr";
+	} catch {
+		return "fr";
+	}
+}
+
+function setSavedLang(lang) {
+	try {
+		localStorage.setItem("lang", lang);
+	} catch {
+		// localStorage indisponible
+	}
+}
+
+function applyLanguage(lang) {
+	const activeLang = lang === "en" ? "en" : "fr";
+	setSavedLang(activeLang);
+	document.documentElement.lang = activeLang;
+	document.title =
+		activeLang === "en"
+			? "Nawfal Sabi · Art Director & UI/UX Designer"
+			: "Nawfal Sabi · Directeur Artistique & Designer UI/UX";
+
+	document.querySelectorAll(".lang-toggle [data-lang]").forEach((el) => {
+		el.classList.toggle("is-active", el.dataset.lang === activeLang);
+	});
+
+	document.querySelectorAll(".hero-bio-text").forEach((bioEl) => {
+		const paragraphs = bioEl.querySelectorAll("p");
+		BIO_COPY[activeLang].forEach((text, i) => {
+			if (paragraphs[i]) paragraphs[i].textContent = text;
+		});
+	});
+
+	document.querySelectorAll(".featured-grid").forEach((grid) => {
+		const cards = grid.querySelectorAll(".project-card");
+		cards.forEach((card, i) => {
+			const project = PROJECTS[i];
+			if (!project) return;
+			const subtitleEl = card.querySelector(".project-card-caption .subtitle");
+			if (subtitleEl) {
+				subtitleEl.textContent =
+					activeLang === "en" && project.en?.subtitle ? project.en.subtitle : project.subtitle;
+			}
+			scheduleCardSpan(card);
+		});
+	});
+
+	scheduleCycleHeightUpdate();
+}
+
+applyLanguage(getSavedLang());
+
+document.querySelectorAll(".lang-toggle").forEach((btn) => {
+	btn.addEventListener("click", () => {
+		const nextLang = getSavedLang() === "en" ? "fr" : "en";
+		applyLanguage(nextLang);
+	});
+});
+
 function wrapScrollValues() {
 	if (cycleHeight <= 0) return;
 	while (currentScroll < 0) {
