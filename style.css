@@ -123,9 +123,9 @@ body.custom-cursor-active * {
 	justify-content: space-between;
 	width: 100%;
 	gap: 24px;
-	padding: 14px;
+	padding: 18px 14px 28px;
 	background-color: var(--hero-bg);
-	min-height: 600px;
+	min-height: clamp(240px, 32vh, 330px);
 	box-sizing: border-box;
 	position: relative;
 	transition: var(--transition-theme);
@@ -374,7 +374,7 @@ html.dark-theme .theme-icon-moon {
 	gap: 14px;
 	align-items: baseline;
 	width: 100%;
-	padding: 56px 0 8px;
+	padding: 16px 0 8px;
 	font-family: 'Inter', sans-serif;
 	font-weight: 700;
 	font-size: 14px;
@@ -786,6 +786,8 @@ footer {
 	.hero-row {
 		flex-direction: column;
 		gap: 20px;
+		min-height: auto;
+		padding: 14px 14px 20px;
 	}
 
 	.hero-bio-block {

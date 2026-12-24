@@ -64,9 +64,10 @@ function populateGrid(gridEl, isClone = false) {
 		img.width = cover.imgWidth;
 		img.height = cover.imgHeight;
 		img.style.aspectRatio = `${cover.imgWidth} / ${cover.imgHeight}`;
-		// Charge immédiatement les premières et dernières cartes pour un scroll à l'envers instantané
-		const isEdgeCard = idx < 3 || idx >= PROJECTS.length - 3;
-		img.loading = isEdgeCard ? "eager" : "lazy";
+		// Priorise uniquement les 3 premières cartes visibles au-dessus de la ligne de flottaison
+		const isAboveFold = !isClone && idx < 3;
+		img.loading = isAboveFold ? "eager" : "lazy";
+		img.fetchPriority = isAboveFold ? "high" : "low";
 		img.decoding = "async";
 		media.appendChild(img);
 
